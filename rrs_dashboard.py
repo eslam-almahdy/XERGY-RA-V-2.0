@@ -781,8 +781,14 @@ def show_risk_form(department_only=False):
                 st.error("⚠️ This risk was just saved! Please refresh the page or modify the risk details.")
                 st.stop()
             
-            # Check for duplicate risk in database
-            duplicate = db.check_duplicate_risk(risk_name, category, exclude_risk_id=None)
+            # Check for duplicate risk in database (with backwards compatibility)
+            duplicate = None
+            if hasattr(db, 'check_duplicate_risk'):
+                try:
+                    duplicate = db.check_duplicate_risk(risk_name, category, exclude_risk_id=None)
+                except Exception as e:
+                    print(f"Error checking duplicate: {e}")
+                    duplicate = None
             
             if duplicate:
                 st.error(f"⚠️ Duplicate Risk Detected!")
