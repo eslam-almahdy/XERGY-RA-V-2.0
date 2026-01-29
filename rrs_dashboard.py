@@ -767,56 +767,102 @@ def show_risk_form(department_only=False):
     causes = st.text_area("Causes (one per line)", height=80)
     triggers = st.text_area("Triggers (one per line)", height=80)
     
-    if st.button("Save Risk", type="primary"):
+    # Initialize session state for preventing double submission
+    if 'last_saved_risk' not in st.session_state:
+        st.session_state.last_saved_risk = None
+    
+    if st.button("Save Risk", type="primary", key="save_risk_button"):
         if risk_name and category and risk_owner and owner_dept and description:
-            # Create impact assessment
-            impact = ImpactAssessment(
-                financial=ImpactLevel(financial_impact),
-                operational=ImpactLevel(operational_impact),
-                regulatory=ImpactLevel(regulatory_impact),
-                reputational=ImpactLevel(reputational_impact)
-            )
+            # Create a unique signature for this risk submission
+            risk_signature = f"{risk_name}|{category}|{owner_dept}|{description[:50]}"
             
-            # Create risk dict
-            risk_dict = {
-                'risk_id': risk_id,
-                'risk_name': risk_name,
-                'category': category,
-                'description': description,
-                'risk_owner': risk_owner,
-                'owner_department': owner_dept,
-                'causes': [c.strip() for c in causes.split('\n') if c.strip()],
-                'triggers': [t.strip() for t in triggers.split('\n') if t.strip()],
-                'likelihood': likelihood,
-                'impact': {
-                    'financial': financial_impact,
-                    'operational': operational_impact,
-                    'regulatory': regulatory_impact,
-                    'reputational': reputational_impact,
-                    'overall_impact': impact.get_overall_score()
-                },
-                'status': status,
-                'inherent_score': likelihood * impact.get_overall_score(),
-                'residual_score': likelihood * impact.get_overall_score(),  # Initial residual = inherent
-                'risk_level': 'Unknown',
-                'last_reviewed': datetime.now().isoformat()
-            }
+            # Check if this exact risk was just saved (prevent double-click)
+            if st.session_state.last_saved_risk == risk_signature:
+                st.error("⚠️ This risk was just saved! Please refresh the page or modify the risk details.")
+                st.stop()
             
-            # Calculate risk level
-            if risk_dict['residual_score'] >= 19:
-                risk_dict['risk_level'] = 'Critical'
-            elif risk_dict['residual_score'] >= 13:
-                risk_dict['risk_level'] = 'High'
-            elif risk_dict['residual_score'] >= 7:
-                risk_dict['risk_level'] = 'Medium'
+            # Check for duplicate risk in database
+            duplicate = db.check_duplicate_risk(risk_name, category, exclude_risk_id=None)
+            
+            if duplicate:
+                st.error(f"⚠️ Duplicate Risk Detected!")
+                st.warning(f"""
+                A similar risk already exists:
+                - **Risk ID:** {duplicate['risk_id']}
+                - **Risk Name:** {duplicate['risk_name']}
+                - **Category:** {duplicate['category']}
+                - **Department:** {duplicate['owner_department']}
+                - **Status:** {duplicate['status']}
+                
+                Please check if this is the same risk or modify the risk name to be more specific.
+                """)
+                st.stop()  # Stop execution here to prevent saving
             else:
-                risk_dict['risk_level'] = 'Low'
-            
-            # Save
-            if db.store_risk(risk_dict, st.session_state.user['username']):
-                st.success(f"Risk {risk_id} saved successfully!")
-            else:
-                st.error("Error saving risk")
+                # Create impact assessment
+                impact = ImpactAssessment(
+                    financial=ImpactLevel(financial_impact),
+                    operational=ImpactLevel(operational_impact),
+                    regulatory=ImpactLevel(regulatory_impact),
+                    reputational=ImpactLevel(reputational_impact)
+                )
+                
+                # Create risk dict
+                risk_dict = {
+                    'risk_id': risk_id,
+                    'risk_name': risk_name,
+                    'category': category,
+                    'description': description,
+                    'risk_owner': risk_owner,
+                    'owner_department': owner_dept,
+                    'causes': [c.strip() for c in causes.split('\n') if c.strip()],
+                    'triggers': [t.strip() for t in triggers.split('\n') if t.strip()],
+                    'likelihood': likelihood,
+                    'impact': {
+                        'financial': financial_impact,
+                        'operational': operational_impact,
+                        'regulatory': regulatory_impact,
+                        'reputational': reputational_impact,
+                        'overall_impact': impact.get_overall_score()
+                    },
+                    'status': status,
+                    'inherent_score': likelihood * impact.get_overall_score(),
+                    'residual_score': likelihood * impact.get_overall_score(),  # Initial residual = inherent
+                    'risk_level': 'Unknown',
+                    'last_reviewed': datetime.now().isoformat()
+                }
+                
+                # Calculate risk level
+                if risk_dict['residual_score'] >= 19:
+                    risk_dict['risk_level'] = 'Critical'
+                elif risk_dict['residual_score'] >= 13:
+                    risk_dict['risk_level'] = 'High'
+                elif risk_dict['residual_score'] >= 7:
+                    risk_dict['risk_level'] = 'Medium'
+                else:
+                    risk_dict['risk_level'] = 'Low'
+                
+                # Save
+                if db.store_risk(risk_dict, st.session_state.user['username']):
+                    # Store the risk signature to prevent double submission
+                    st.session_state.last_saved_risk = risk_signature
+                    
+                    st.success(f"✓ Risk Saved Successfully!")
+                    st.balloons()
+                    st.info(f"""
+                    **Risk Details:**
+                    - **Risk ID:** {risk_id}
+                    - **Risk Name:** {risk_name}
+                    - **Category:** {category}
+                    - **Risk Level:** {risk_dict['risk_level']}
+                    - **Risk Score:** {risk_dict['residual_score']}
+                    - **Department:** {owner_dept}
+                    - **Owner:** {risk_owner}
+                    - **Status:** {status}
+                    
+                    The risk has been saved to the register and is now available for review and mitigation planning.
+                    """)
+                else:
+                    st.error("❌ Error saving risk. Please try again or contact support.")
         else:
             st.error("Please fill in all required fields (*)")
 
