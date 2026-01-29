@@ -1,0 +1,22 @@
+XERGY LOGO SETUP INSTRUCTIONS
+=============================
+
+To add your company logo to the login page background:
+
+1. Save your company logo as: xergy_logo.png
+2. Place it in the same folder as rrs_dashboard.py (C:\Users\marku\Desktop\)
+3. The logo will automatically appear as a transparent watermark in the background of the login page
+
+Logo Requirements:
+- Format: PNG (with transparent background recommended)
+- Name: xergy_logo.png (exactly)
+- Recommended size: 800px - 1200px width
+- The system will automatically make it transparent (5% opacity)
+
+The logo will be:
+- Centered on the login page
+- Semi-transparent (watermark effect)
+- Positioned behind the login form
+- Non-intrusive to the user experience
+
+If the logo file is not found, the login page will work normally without it.

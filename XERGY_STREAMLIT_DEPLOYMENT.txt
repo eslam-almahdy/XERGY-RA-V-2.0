@@ -1,0 +1,93 @@
+═══════════════════════════════════════════════════════════════
+  XERGY RISK REGISTER - STREAMLIT CLOUD DEPLOYMENT
+  Files to Upload for Deployment
+═══════════════════════════════════════════════════════════════
+
+📦 REQUIRED FILES (MUST UPLOAD):
+
+1. rrs_dashboard.py          - Main Streamlit application
+2. rrs_database.py           - Database functions
+3. requirements.txt          - Python dependencies
+
+
+📦 OPTIONAL FILES (RECOMMENDED):
+
+4. xergy_logo.png            - Company logo (if you have it)
+5. xergy_banner.png          - Login banner image (if you have it)
+6. README.md                 - Project documentation
+
+
+═══════════════════════════════════════════════════════════════
+
+🚀 DEPLOYMENT STEPS:
+
+STEP 1: CREATE GITHUB REPOSITORY
+---------------------------------
+1. Go to: https://github.com
+2. Click "New repository"
+3. Name it: "xergy-risk-register"
+4. Make it Public
+5. Click "Create repository"
+
+
+STEP 2: UPLOAD FILES TO GITHUB
+---------------------------------
+1. Click "uploading an existing file"
+2. Drag and drop these 3 REQUIRED files:
+   ✓ rrs_dashboard.py
+   ✓ rrs_database.py
+   ✓ requirements.txt
+
+3. Optional: Also upload logo images if you have them
+   ◦ xergy_logo.png
+   ◦ xergy_banner.png
+
+4. Click "Commit changes"
+
+
+STEP 3: DEPLOY TO STREAMLIT CLOUD
+---------------------------------
+1. Go to: https://share.streamlit.io
+2. Sign in with GitHub
+3. Click "New app"
+4. Select your repository: "xergy-risk-register"
+5. Main file path: rrs_dashboard.py
+6. Click "Deploy"
+
+
+STEP 4: WAIT FOR DEPLOYMENT
+---------------------------------
+• Streamlit will install dependencies
+• Takes 2-5 minutes
+• Watch the logs for any errors
+
+
+═══════════════════════════════════════════════════════════════
+
+✅ YOUR APP URL WILL BE:
+   https://xergy-risk-register.streamlit.app
+
+   (or similar - Streamlit will show you the exact URL)
+
+═══════════════════════════════════════════════════════════════
+
+📝 NOTES:
+
+• All files are in: C:\Users\marku\Desktop\
+• The database will auto-create on first run
+• Login credentials: admin / admin123
+• If you don't have logo images, the app will show text fallback
+
+═══════════════════════════════════════════════════════════════
+
+🔧 TROUBLESHOOTING:
+
+If deployment fails:
+1. Check Streamlit Cloud logs
+2. Verify all 3 required files are uploaded
+3. Make sure requirements.txt is in root directory
+4. SQLite database will work on Streamlit Cloud (fallback handled)
+
+═══════════════════════════════════════════════════════════════
+
+© 2024 XERGY Risk Register Platform
