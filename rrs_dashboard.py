@@ -63,9 +63,9 @@ def add_page_logo():
                 
                 .xergy-logo-container {{
                     position: fixed;
-                    top: 10px;
-                    left: 10px;
-                    z-index: 999999;
+                    top: 70px;
+                    left: 20px;
+                    z-index: 100;
                     pointer-events: auto;
                 }}
                 
@@ -117,8 +117,8 @@ def add_page_logo():
                 
                 @media (max-width: 768px) {{
                     .xergy-logo-container {{
-                        top: 10px;
-                        left: 10px;
+                        top: 70px;
+                        left: 15px;
                     }}
                     .xergy-logo {{
                         width: 80px;
@@ -142,9 +142,9 @@ def add_page_logo():
             <style>
             .xergy-logo-container {
                 position: fixed;
-                top: 10px;
-                left: 10px;
-                z-index: 999999;
+                top: 70px;
+                left: 20px;
+                z-index: 100;
             }
             
             .xergy-logo-link {
@@ -193,9 +193,9 @@ def add_page_logo():
         <style>
         .xergy-logo-container {
             position: fixed;
-            top: 10px;
-            left: 10px;
-            z-index: 999999;
+            top: 70px;
+            left: 20px;
+            z-index: 100;
         }
         
         .xergy-logo-link {
@@ -473,6 +473,145 @@ def risk_manager_dashboard():
     st.title("XERGY Risk Register Platform")
     st.markdown(f"**Risk Manager**: {st.session_state.user['full_name']} | {st.session_state.user['department']}")
     
+    # German User Instructions
+    with st.expander("📖 Benutzerhandbuch (User Instructions)", expanded=False):
+        st.markdown("""
+        ### Willkommen bei XERGY Risk Register Platform
+        
+        **Systemübersicht:**
+        Diese Plattform ist ein professionelles Risikomanagementsystem nach ISO 31000 und COSO ERM Standards.
+        
+        ---
+        
+        #### 🎯 Hauptfunktionen
+        
+        **1. Risk Dashboard**
+        - Übersicht aller Risiken mit visuellen Analysen
+        - Filterung nach Kategorie, Abteilung und Risikolevel
+        - Echtzeit-Metriken und KPIs
+        
+        **2. Risk Register (Risikoregister)**
+        - Vollständige Liste aller erfassten Risiken
+        - Detaillierte Risikoinformationen
+        - Status-Tracking und Bewertungen
+        
+        **3. Add/Edit Risk (Risiko hinzufügen/bearbeiten)**
+        - Neues Risiko erfassen
+        - Bestehende Risiken aktualisieren
+        - Impact-Assessment durchführen
+        - Ursachen und Auslöser dokumentieren
+        
+        **4. Risk Interdependencies (Risikoabhängigkeiten)**
+        - Verknüpfungen zwischen Risiken visualisieren
+        - Abhängigkeiten erstellen und verwalten
+        - Netzwerkanalyse durchführen
+        
+        **5. Mitigation Tracking (Maßnahmenverfolgung)**
+        - Mitigationsmaßnahmen erstellen
+        - Fortschritt überwachen
+        - Verantwortlichkeiten zuweisen
+        - Kosten und Deadlines verwalten
+        
+        **6. Reports (Berichte)**
+        - PDF-Berichte generieren
+        - Risk Register Export
+        - High Priority Risks Report
+        - Department-spezifische Berichte
+        
+        **7. User Management (Benutzerverwaltung)**
+        - Benutzerkonten verwalten
+        - Rollen und Berechtigungen zuweisen
+        - Abteilungszuordnungen
+        
+        **8. Audit Log (Prüfprotokoll)**
+        - Alle Systemaktivitäten nachvollziehen
+        - Änderungshistorie einsehen
+        - Compliance-Dokumentation
+        
+        ---
+        
+        #### 📝 Risiko erfassen - Schritt für Schritt
+        
+        1. **Risiko identifizieren**: Klicken Sie auf "Add/Edit Risk"
+        2. **Pflichtfelder ausfüllen** (mit * markiert):
+           - Risk Name: Eindeutige Bezeichnung
+           - Category: Risikokategorie auswählen
+           - Risk Owner: Verantwortliche Person
+           - Department: Zuständige Abteilung
+           - Description: Detaillierte Beschreibung
+        
+        3. **Bewertung durchführen**:
+           - Likelihood (Wahrscheinlichkeit): 1-5 (Rare bis Almost Certain)
+           - Impact Assessment (Auswirkungen):
+             * Financial Impact (Finanziell)
+             * Operational Impact (Betrieblich)
+             * Regulatory Impact (Regulatorisch)
+             * Reputational Impact (Reputationsbezogen)
+        
+        4. **Zusätzliche Informationen**:
+           - Causes: Ursachen (eine pro Zeile)
+           - Triggers: Auslöser (eine pro Zeile)
+        
+        5. **Speichern**: Klicken Sie auf "Save Risk"
+           - System prüft automatisch auf Duplikate
+           - Bestätigung mit Risikodetails wird angezeigt
+        
+        ---
+        
+        #### ⚠️ Wichtige Hinweise
+        
+        **Duplikatprüfung:**
+        - Das System verhindert automatisch doppelte Einträge
+        - Risiken mit gleichem Namen und Kategorie werden erkannt
+        - Passen Sie den Risikonamen an, falls eine Warnung erscheint
+        
+        **Risikobewertung:**
+        - Risk Score = Likelihood × Impact
+        - Kritisch: Score ≥ 19 (Sofortige Maßnahmen erforderlich)
+        - Hoch: Score 13-18 (Prioritäre Behandlung)
+        - Mittel: Score 7-12 (Regelmäßige Überwachung)
+        - Niedrig: Score < 7 (Monitoring)
+        
+        **Berechtigungen:**
+        - Risk Manager: Vollzugriff auf alle Funktionen
+        - Department Contributor: Risiken der eigenen Abteilung verwalten
+        - Viewer: Nur Lesezugriff
+        
+        ---
+        
+        #### 🔒 Sicherheit & Compliance
+        
+        - Alle Aktionen werden im Audit Log protokolliert
+        - Versionskontrolle für alle Risikoänderungen
+        - ISO 31000 konforme Risikoklassifizierung
+        - COSO ERM Framework Integration
+        - Sichere Authentifizierung mit rollenbasierter Zugriffskontrolle
+        
+        ---
+        
+        #### 💡 Best Practices
+        
+        1. **Regelmäßige Reviews**: Risiken mindestens quartalsweise überprüfen
+        2. **Aktuelle Daten**: Status und Bewertungen zeitnah aktualisieren
+        3. **Klare Beschreibungen**: Präzise und verständliche Risikobeschreibungen
+        4. **Verknüpfungen nutzen**: Abhängigkeiten zwischen Risiken dokumentieren
+        5. **Maßnahmen verfolgen**: Mitigationsfortschritt kontinuierlich überwachen
+        6. **Berichte erstellen**: Regelmäßig PDF-Reports für Stakeholder generieren
+        
+        ---
+        
+        #### 📞 Support
+        
+        Bei Fragen oder Problemen:
+        - Prüfen Sie das Audit Log für Fehlerdetails
+        - Kontaktieren Sie Ihren Systemadministrator
+        - Website: https://x-ergy.com/
+        
+        ---
+        
+        **© 2024 XERGY Risk Register Platform | ISO 31000 / COSO ERM Compliant**
+        """)
+    
     # Sidebar navigation
     with st.sidebar:
         st.markdown("### Navigation")
@@ -514,6 +653,104 @@ def department_contributor_dashboard():
     st.title("XERGY Risk Register - Department View")
     st.markdown(f"**Contributor**: {st.session_state.user['full_name']} | {st.session_state.user['department']}")
     
+    # German User Instructions for Contributors
+    with st.expander("📖 Benutzerhandbuch für Abteilungsmitarbeiter", expanded=False):
+        st.markdown("""
+        ### Anleitung für Department Contributors
+        
+        Als Abteilungsmitarbeiter können Sie Risiken für Ihre Abteilung erfassen und verwalten.
+        
+        ---
+        
+        #### 📋 Ihre Funktionen
+        
+        **1. My Department Risks (Meine Abteilungsrisiken)**
+        - Alle Risiken Ihrer Abteilung anzeigen
+        - Status und Details einsehen
+        - Bestehende Risiken überprüfen
+        
+        **2. Submit New Risk (Neues Risiko melden)**
+        - Neue Risiken für Ihre Abteilung erfassen
+        - Vollständiges Risk Assessment durchführen
+        - Ursachen und Auslöser dokumentieren
+        
+        **3. Risk Dashboard (Nur Leserechte)**
+        - Übersicht aller Unternehmensrisiken
+        - Visualisierungen und Analysen einsehen
+        - Keine Bearbeitungsrechte außerhalb Ihrer Abteilung
+        
+        ---
+        
+        #### 🎯 Neues Risiko erfassen
+        
+        **Schritt 1: Risiko identifizieren**
+        - Klicken Sie auf "Submit New Risk"
+        - System generiert automatisch eine Risk-ID
+        
+        **Schritt 2: Pflichtfelder** (mit * markiert)
+        - **Risk Name**: Eindeutige, präzise Bezeichnung
+        - **Category**: Passende Risikokategorie wählen
+        - **Risk Owner**: Verantwortliche Person benennen
+        - **Description**: Detaillierte Beschreibung des Risikos
+        
+        **Schritt 3: Bewertung**
+        - **Likelihood**: Eintrittswahrscheinlichkeit (1-5)
+          * 1 = Rare (Selten)
+          * 2 = Unlikely (Unwahrscheinlich)
+          * 3 = Possible (Möglich)
+          * 4 = Likely (Wahrscheinlich)
+          * 5 = Almost Certain (Fast sicher)
+        
+        - **Impact Assessment**: Auswirkungen bewerten (1-5)
+          * Financial: Finanzielle Auswirkungen
+          * Operational: Betriebliche Auswirkungen
+          * Regulatory: Regulatorische Auswirkungen
+          * Reputational: Auswirkungen auf den Ruf
+        
+        **Schritt 4: Zusatzinformationen**
+        - **Causes**: Ursachen (eine pro Zeile)
+        - **Triggers**: Auslöser (eine pro Zeile)
+        
+        **Schritt 5: Speichern**
+        - Klicken Sie auf "Save Risk"
+        - Bestätigung abwarten
+        - System prüft automatisch auf Duplikate
+        
+        ---
+        
+        #### ⚠️ Wichtige Hinweise
+        
+        **Duplikate vermeiden:**
+        - Prüfen Sie zuerst "My Department Risks"
+        - System warnt bei ähnlichen Risiken
+        - Verwenden Sie spezifische Risikonamen
+        
+        **Qualität der Erfassung:**
+        - Klare, verständliche Beschreibungen
+        - Realistische Bewertungen
+        - Vollständige Ursachen-Dokumentation
+        - Aktueller Status
+        
+        **Berechtigung:**
+        - Sie können nur Risiken Ihrer Abteilung bearbeiten
+        - Andere Abteilungen: Nur Lesezugriff
+        - Bei Fragen: Risk Manager kontaktieren
+        
+        ---
+        
+        #### 💡 Tipps für effektive Risikoerfassung
+        
+        1. **Spezifisch sein**: "Ausfall Server XY" statt "IT-Problem"
+        2. **Messbar beschreiben**: Konkrete Auswirkungen quantifizieren
+        3. **Ursachen analysieren**: Alle möglichen Ursachen auflisten
+        4. **Kontext liefern**: Warum ist dieses Risiko relevant?
+        5. **Zeitnah erfassen**: Risiken sofort dokumentieren
+        
+        ---
+        
+        **© 2024 XERGY Risk Register Platform**
+        """)
+    
     with st.sidebar:
         st.markdown("### Navigation")
         page = st.radio("Select View", [
@@ -538,6 +775,148 @@ def view_only_dashboard():
     """Read-only dashboard for viewers"""
     st.title("XERGY Risk Register - Viewer Dashboard")
     st.markdown(f"**Viewer**: {st.session_state.user['full_name']}")
+    
+    # German User Instructions for Viewers
+    with st.expander("📖 Benutzerhandbuch für Betrachter (Viewer)", expanded=False):
+        st.markdown("""
+        ### Anleitung für Viewer (Nur Leserechte)
+        
+        Als Viewer haben Sie Lesezugriff auf alle Risikoinformationen des Unternehmens.
+        
+        ---
+        
+        #### 👁️ Ihre Funktionen
+        
+        **Risk Dashboard (Risiko-Dashboard)**
+        - Übersicht aller Unternehmensrisiken
+        - Visuelle Analysen und Diagramme
+        - Filterung nach verschiedenen Kriterien
+        - Echtzeit-KPIs und Metriken
+        
+        **Risk Register (Risikoregister)**
+        - Vollständige Liste aller erfassten Risiken
+        - Detailansicht für jedes Risiko
+        - Bewertungen und Status einsehen
+        - Keine Bearbeitungsmöglichkeiten
+        
+        ---
+        
+        #### 📊 Dashboard Navigation
+        
+        **Filteroptionen:**
+        - Nach Kategorie filtern (Strategic, Operational, Financial, etc.)
+        - Nach Abteilung filtern
+        - Nach Risikolevel filtern (Critical, High, Medium, Low)
+        
+        **Informationen einsehen:**
+        - Risiko-ID und Name
+        - Kategorie und Beschreibung
+        - Verantwortliche Person und Abteilung
+        - Likelihood und Impact Scores
+        - Risk Level (Risikolevel)
+        - Status und letztes Review-Datum
+        
+        ---
+        
+        #### 📈 Risikobewertung verstehen
+        
+        **Risk Score Berechnung:**
+        - Risk Score = Likelihood × Impact
+        - Höherer Score = Höheres Risiko
+        
+        **Risk Levels:**
+        - 🔴 **Critical** (≥19): Kritisch - Sofortige Maßnahmen erforderlich
+        - 🟠 **High** (13-18): Hoch - Prioritäre Behandlung notwendig
+        - 🟡 **Medium** (7-12): Mittel - Regelmäßige Überwachung
+        - 🟢 **Low** (<7): Niedrig - Standard-Monitoring
+        
+        **Likelihood (Wahrscheinlichkeit):**
+        - 1 = Rare (Selten)
+        - 2 = Unlikely (Unwahrscheinlich)
+        - 3 = Possible (Möglich)
+        - 4 = Likely (Wahrscheinlich)
+        - 5 = Almost Certain (Fast sicher)
+        
+        **Impact (Auswirkung):**
+        - 1 = Insignificant (Unbedeutend)
+        - 2 = Minor (Gering)
+        - 3 = Moderate (Moderat)
+        - 4 = Major (Bedeutend)
+        - 5 = Severe (Schwerwiegend)
+        
+        ---
+        
+        #### 🔍 Risikoinformationen interpretieren
+        
+        **Status-Kategorien:**
+        - **Active**: Risiko ist aktiv und wird überwacht
+        - **Monitoring**: Unter Beobachtung
+        - **Mitigated**: Maßnahmen wurden umgesetzt
+        - **Closed**: Risiko wurde geschlossen
+        - **Escalated**: Risiko wurde eskaliert
+        
+        **Risikokategorien:**
+        - **Strategic**: Strategische Risiken
+        - **Operational**: Betriebliche Risiken
+        - **Financial**: Finanzielle Risiken
+        - **Compliance**: Compliance-Risiken
+        - **Reputational**: Reputationsrisiken
+        - **Technology**: Technologie-Risiken
+        - **Human Resources**: Personalrisiken
+        - **Environmental**: Umweltrisiken
+        
+        ---
+        
+        #### 📋 Berichtswesen
+        
+        Obwohl Sie keine Risiken bearbeiten können, können Sie:
+        - Alle Risikoinformationen einsehen
+        - Dashboard-Visualisierungen nutzen
+        - Trends und Muster erkennen
+        - Informationen für Ihre Arbeit verwenden
+        
+        **Hinweis:** Für PDF-Reports wenden Sie sich an den Risk Manager.
+        
+        ---
+        
+        #### ⚠️ Einschränkungen
+        
+        Als Viewer können Sie **NICHT**:
+        - Neue Risiken erfassen
+        - Bestehende Risiken bearbeiten
+        - Risikobewertungen ändern
+        - Reports generieren
+        - Benutzerverwaltung durchführen
+        - Audit Logs einsehen
+        
+        Für erweiterte Zugriffsrechte kontaktieren Sie bitte:
+        - Ihren Vorgesetzten
+        - Den Systemadministrator
+        - Den Risk Manager
+        
+        ---
+        
+        #### 💡 Best Practices für Viewer
+        
+        1. **Regelmäßig prüfen**: Halten Sie sich über Risiken auf dem Laufenden
+        2. **Filter nutzen**: Fokussieren Sie auf relevante Bereiche
+        3. **Trends beobachten**: Achten Sie auf Veränderungen im Risk Level
+        4. **Kommunizieren**: Melden Sie neue Risiken an Ihren Vorgesetzten
+        5. **Verstehen**: Nutzen Sie die Informationen für Ihre tägliche Arbeit
+        
+        ---
+        
+        #### 📞 Kontakt
+        
+        Bei Fragen oder für zusätzliche Informationen:
+        - Risk Manager Ihres Bereichs
+        - Systemadministrator
+        - https://x-ergy.com/
+        
+        ---
+        
+        **© 2024 XERGY Risk Register Platform | ISO 31000 Compliant**
+        """)
     
     with st.sidebar:
         st.markdown("### Navigation")
